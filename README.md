@@ -35,5 +35,4 @@ projection falls outside its base. The module's two example links:
 ## Credit
 
 Quilt block pattern from the Quilt Block Library at
-scissortailquilting.com. Page code written with lizard man, an AI
-assistant, for CS50A Module 10. Not posted to the school server.
+scissortailquilting.com. Not posted to the school server.
