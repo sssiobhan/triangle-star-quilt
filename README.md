@@ -31,8 +31,3 @@ projection falls outside its base. The module's two example links:
 - `index.html` — just the star (8 clip-path triangles).
 - `style.css` — all the CSS. Hover the star and the olive and dark
   points swap.
-
-## Credit
-
-Quilt block pattern from the Quilt Block Library at
-scissortailquilting.com. Not posted to the school server.
