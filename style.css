@@ -1,0 +1,130 @@
+/* Triangle Star Quilt Block — CS50A Module 10: CSS Box Model */
+/* Colors sampled from the quilt-block photo: teal #82aca8, olive #676557, dark #312d2a. */
+:root {
+  --teal: #82aca8;
+  --olive: #676557;
+  --dark: #312d2a;
+  --cream: #fffdf4;
+  --sage: #2f6b3a;
+  --brick: #9e3b32;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: Quicksand, Verdana, sans-serif;
+  line-height: 1.5;
+}
+
+header, main, footer {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1, h2 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+h1 {
+  text-align: center;
+  margin: 24px 0 8px;
+}
+
+header p {
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+/* The star: a teal square, eight triangles meeting at the center.
+   Each wedge is one triangle: center + two neighboring outer points.
+   Outer points are the four corners and the four short points
+   halfway to each edge midpoint. position: relative. */
+.star {
+  position: relative;
+  width: min(88vw, 480px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  background: var(--teal);
+}
+
+.wedge {
+  position: absolute;
+  inset: 0;
+  transition: background-color 0.4s;
+}
+
+.olive { background: var(--olive); }
+.dark { background: var(--dark); }
+
+.w1 { clip-path: polygon(50% 50%, 0% 0%, 50% 25%); }
+.w2 { clip-path: polygon(50% 50%, 50% 25%, 100% 0%); }
+.w3 { clip-path: polygon(50% 50%, 100% 0%, 75% 50%); }
+.w4 { clip-path: polygon(50% 50%, 75% 50%, 100% 100%); }
+.w5 { clip-path: polygon(50% 50%, 100% 100%, 50% 75%); }
+.w6 { clip-path: polygon(50% 50%, 50% 75%, 0% 100%); }
+.w7 { clip-path: polygon(50% 50%, 0% 100%, 25% 50%); }
+.w8 { clip-path: polygon(50% 50%, 25% 50%, 0% 0%); }
+
+/* Hover swaps the two point colors. */
+.star:hover .olive { background: var(--dark); }
+.star:hover .dark { background: var(--olive); }
+
+.hint {
+  text-align: center;
+  font-size: 0.9em;
+}
+
+/* Module 10 shapes. */
+.shapes { margin-top: 40px; }
+
+/* position: absolute — the border-trick triangle from the
+   HowToCreate slopes tutorial: zero-size div, thick borders. */
+.shape-box {
+  position: relative;
+  height: 180px;
+  border: 2px dashed var(--teal);
+  margin: 16px 0;
+}
+
+.tri {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  width: 0;
+  height: 0;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-bottom: 104px solid var(--brick);
+}
+
+.tri:hover { border-bottom-color: var(--sage); }
+
+/* position: static (the default) — the circle from the
+   CSS-Tricks Shapes of CSS gallery: border-radius. */
+.dot {
+  position: static;
+  width: 110px;
+  height: 110px;
+  margin: 16px auto;
+  background: var(--sage);
+  border-radius: 50%;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.dot:hover {
+  transform: scale(1.15);
+  background: var(--brick);
+}
+
+.shape-note { font-size: 0.9em; }
+
+footer {
+  margin-top: 40px;
+  padding-bottom: 32px;
+  font-size: 0.9em;
+  text-align: center;
+}
